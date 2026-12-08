@@ -165,7 +165,10 @@ class MainActivity : Activity() {
         val cycleButton = Button(this).apply {
             text = getString(R.string.cycle_now)
             setOnClickListener {
-                val result = SoundCycleController(this@MainActivity).cycle("activity")
+                val feedback = TapFeedback(this@MainActivity)
+                val result = SoundCycleController(this@MainActivity)
+                    .cycle("activity", feedback::buzzBeforeDnd)
+                feedback.buzzAfter(result)
                 LauncherShortcutController(this@MainActivity).updateForCurrentMode(result.after)
                 ModeWidgetProvider.refresh(this@MainActivity)
                 ModeToast.show(this@MainActivity, result)

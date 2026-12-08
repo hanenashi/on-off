@@ -49,7 +49,7 @@ class SoundCycleController(private val context: Context) {
         )
     }
 
-    fun cycle(source: String): CycleResult {
+    fun cycle(source: String, beforeOwnDnd: () -> Unit = {}): CycleResult {
         val before = snapshot()
         val settings = settings()
         Log.i(TAG, "cycle($source) settings=$settings before=$before")
@@ -67,6 +67,7 @@ class SoundCycleController(private val context: Context) {
                 if (!hasPolicyAccess()) {
                     return CycleResult(before, before, CycleOutcome.MissingPolicyAccess)
                 }
+                beforeOwnDnd()
                 notificationManager.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_NONE)
                 prefs.edit().putBoolean(KEY_DND_REQUESTED, true).apply()
                 CycleOutcome.SoundToTilezzDnd

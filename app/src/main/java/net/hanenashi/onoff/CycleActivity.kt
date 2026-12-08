@@ -25,8 +25,9 @@ class CycleActivity : Activity() {
         }
         cycled = true
 
-        TapFeedback(this).vibrate()
-        val result = SoundCycleController(this).cycle("launcher")
+        val feedback = TapFeedback(this)
+        val result = SoundCycleController(this).cycle("launcher", feedback::buzzBeforeDnd)
+        feedback.buzzAfter(result)
         window.decorView.postDelayed({
             // Let onResume return before publishing so Android can observe our
             // foreground state. Read again in case the sound transition settled late.

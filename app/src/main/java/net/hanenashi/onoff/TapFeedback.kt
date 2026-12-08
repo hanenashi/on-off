@@ -3,6 +3,7 @@ package net.hanenashi.onoff
 import android.content.Context
 import android.media.AudioAttributes
 import android.os.Build
+import android.os.SystemClock
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -17,18 +18,61 @@ class TapFeedback(private val context: Context) {
         prefs.edit().putBoolean(KEY_ENABLED, enabled).apply()
     }
 
+    fun buzzBeforeDnd() {
+        if (play(Mode.DND)) {
+            // Let the haptic finish before DND can suppress touch vibrations.
+            SystemClock.sleep(DND_DURATION_MS + 20L)
+        }
+    }
+
+    fun buzzAfter(result: CycleResult) {
+        val mode = when (result.outcome) {
+            CycleOutcome.SoundToTilezzDnd,
+            CycleOutcome.MissingPolicyAccess,
+            CycleOutcome.ExternalDndActive -> return
+
+            CycleOutcome.SoundToVibrate,
+            CycleOutcome.TilezzDndToVibrate -> {
+                if (result.after.effectiveDnd ||
+                    result.after.ringerMode != android.media.AudioManager.RINGER_MODE_VIBRATE
+                ) return
+                Mode.VIBRATE
+            }
+
+            CycleOutcome.VibrateToSound,
+            CycleOutcome.TilezzDndToSound,
+            CycleOutcome.SoundOnly -> {
+                if (result.after.effectiveDnd ||
+                    result.after.ringerMode != android.media.AudioManager.RINGER_MODE_NORMAL
+                ) return
+                Mode.SOUND
+            }
+        }
+        play(mode)
+    }
+
     @Suppress("DEPRECATION")
-    fun vibrate() {
-        if (!isEnabled()) return
+    private fun play(mode: Mode): Boolean {
+        if (!isEnabled()) return false
 
         val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             context.getSystemService(VibratorManager::class.java)?.defaultVibrator
         } else {
             context.getSystemService(Vibrator::class.java)
-        } ?: return
-        if (!vibrator.hasVibrator()) return
+        } ?: return false
+        if (!vibrator.hasVibrator()) return false
 
-        val effect = VibrationEffect.createWaveform(longArrayOf(0, 90, 80, 150), -1)
+        val effect = when (mode) {
+            Mode.SOUND -> VibrationEffect.createWaveform(
+                longArrayOf(0, 80), intArrayOf(0, 200), -1,
+            )
+            Mode.VIBRATE -> VibrationEffect.createWaveform(
+                longArrayOf(0, 65, 75, 65), intArrayOf(0, 180, 0, 180), -1,
+            )
+            Mode.DND -> VibrationEffect.createWaveform(
+                longArrayOf(0, DND_DURATION_MS), intArrayOf(0, 110), -1,
+            )
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             vibrator.vibrate(
                 effect,
@@ -43,9 +87,13 @@ class TapFeedback(private val context: Context) {
                     .build(),
             )
         }
+        return true
     }
+
+    private enum class Mode { SOUND, VIBRATE, DND }
 
     companion object {
         private const val KEY_ENABLED = "tap_vibration"
+        private const val DND_DURATION_MS = 220L
     }
 }
