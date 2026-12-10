@@ -10,8 +10,8 @@ android {
         applicationId = "net.hanenashi.onoff"
         minSdk = 29
         targetSdk = 37
-        versionCode = 8
-        versionName = "1.0.2-rc6"
+        versionCode = 9
+        versionName = "1.0.2-rc7"
     }
 
     lint {

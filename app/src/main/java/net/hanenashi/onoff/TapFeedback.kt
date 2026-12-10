@@ -70,7 +70,7 @@ class TapFeedback(private val context: Context) {
                 longArrayOf(0, 140, 190, 140), intArrayOf(0, 255, 0, 255), -1,
             )
             Mode.DND -> VibrationEffect.createWaveform(
-                longArrayOf(0, 70, 110, 70, 110, 70),
+                longArrayOf(0, DND_PULSE_MS, DND_GAP_MS, DND_PULSE_MS, DND_GAP_MS, DND_PULSE_MS),
                 intArrayOf(0, 255, 0, 255, 0, 255),
                 -1,
             )
@@ -96,6 +96,8 @@ class TapFeedback(private val context: Context) {
 
     companion object {
         private const val KEY_ENABLED = "tap_vibration"
-        private const val DND_DURATION_MS = 430L
+        private const val DND_PULSE_MS = 150L
+        private const val DND_GAP_MS = 110L
+        private const val DND_DURATION_MS = 3 * DND_PULSE_MS + 2 * DND_GAP_MS
     }
 }
