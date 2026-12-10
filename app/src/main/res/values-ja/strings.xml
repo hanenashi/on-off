@@ -37,7 +37,7 @@
     <string name="language_section">言語</string>
     <string name="feedback_section">タップのフィードバック</string>
     <string name="tap_vibration">モード別の振動</string>
-    <string name="tap_vibration_summary">音あり：短く1回。バイブ：短く2回。サイレント：切り替える直前に弱く長く1回。Androidのタッチ操作の振動も有効にしてください。</string>
+    <string name="tap_vibration_summary">音あり：強く1回。バイブ：間を空けて2回。サイレント：切り替える直前に短く3回。Androidのタッチ操作の振動も有効にしてください。</string>
     <string name="language_summary">システム設定はAndroidの言語に従います。英語・日本語・チェコ語を選ぶと音OFFだけに適用されます。</string>
     <string name="language_system">システム設定</string>
     <string name="language_english">英語</string>

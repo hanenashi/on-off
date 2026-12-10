@@ -37,7 +37,7 @@
     <string name="language_section">Language</string>
     <string name="feedback_section">Tap feedback</string>
     <string name="tap_vibration">Mode-specific vibration</string>
-    <string name="tap_vibration_summary">Sound: one short buzz. Vibrate: two short buzzes. DND: one soft, long buzz just before it turns on. Android touch vibration must also be enabled.</string>
+    <string name="tap_vibration_summary">Sound: one strong buzz. Vibrate: two separated buzzes. DND: three quick buzzes before it turns on. Android touch vibration must also be enabled.</string>
     <string name="language_summary">System default follows Android. Choose English, Japanese, or Czech to override it for 音OFF.</string>
     <string name="language_system">System default</string>
     <string name="language_english">English</string>

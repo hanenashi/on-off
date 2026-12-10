@@ -64,13 +64,15 @@ class TapFeedback(private val context: Context) {
 
         val effect = when (mode) {
             Mode.SOUND -> VibrationEffect.createWaveform(
-                longArrayOf(0, 80), intArrayOf(0, 200), -1,
+                longArrayOf(0, 170), intArrayOf(0, 255), -1,
             )
             Mode.VIBRATE -> VibrationEffect.createWaveform(
-                longArrayOf(0, 65, 75, 65), intArrayOf(0, 180, 0, 180), -1,
+                longArrayOf(0, 140, 190, 140), intArrayOf(0, 255, 0, 255), -1,
             )
             Mode.DND -> VibrationEffect.createWaveform(
-                longArrayOf(0, DND_DURATION_MS), intArrayOf(0, 110), -1,
+                longArrayOf(0, 70, 110, 70, 110, 70),
+                intArrayOf(0, 255, 0, 255, 0, 255),
+                -1,
             )
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -94,6 +96,6 @@ class TapFeedback(private val context: Context) {
 
     companion object {
         private const val KEY_ENABLED = "tap_vibration"
-        private const val DND_DURATION_MS = 220L
+        private const val DND_DURATION_MS = 430L
     }
 }

@@ -37,7 +37,7 @@
     <string name="language_section">Jazyk</string>
     <string name="feedback_section">Odezva klepnutí</string>
     <string name="tap_vibration">Vibrace podle režimu</string>
-    <string name="tap_vibration_summary">Zvuk: jedno krátké zavibrování. Vibrace: dvě krátká. Nerušit: jedno jemné a delší těsně před zapnutím. Vibrace při dotyku musí být povolené i v Androidu.</string>
+    <string name="tap_vibration_summary">Zvuk: jedno výrazné zavibrování. Vibrace: dvě oddělená zavibrování. Nerušit: tři krátká zavibrování těsně před zapnutím. Vibrace při dotyku musí být povolené i v Androidu.</string>
     <string name="language_summary">Volba podle systému sleduje jazyk Androidu. Angličtina, japonština nebo čeština přepíše jazyk pouze pro 音OFF.</string>
     <string name="language_system">Podle systému</string>
     <string name="language_english">Angličtina</string>
